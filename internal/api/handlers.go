@@ -33,7 +33,7 @@ func (s *Server) handleIssue(w http.ResponseWriter, r *http.Request) {
 	result, err := s.credentialService.Issue(ctx, req.BlindedMessage, req.CredentialClass)
 	if err != nil {
 		s.metrics.RecordIssuance("failure", req.CredentialClass)
-		s.respondErr(ctx, w, err, "issue")
+		s.respondErr(ctx, w, apperr.Wrap(apperr.CodeInvalidArgument, err, "invalid request"), "issue")
 		return
 	}
 	s.metrics.RecordIssuance("success", req.CredentialClass)
