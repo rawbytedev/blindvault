@@ -18,6 +18,9 @@ func DeserializeG1(data []byte) (PointG1, error) {
 	if !p.ToAffine().InG1() {
 		return nil, errors.New("G1 point not in correct subgroup")
 	}
+	if !p.ToAffine().SigValidate(true) {
+		return nil, errors.New("G1 point must not be infinity")
+	}
 	return &G1Point{inner: p}, nil
 }
 
@@ -33,6 +36,9 @@ func DeserializeG2(data []byte) (PointG2, error) {
 	// Enable subgroup check for security (true)
 	if !p.ToAffine().InG2() {
 		return nil, errors.New("G2 point not in correct subgroup")
+	}
+	if !p.ToAffine().SigValidate(true) {
+		return nil, errors.New("G2 point must not be infinity")
 	}
 	return &G2Point{inner: p}, nil
 }
