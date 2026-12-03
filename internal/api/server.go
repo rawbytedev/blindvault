@@ -131,11 +131,15 @@ func NewServer(cfg *service.Config) (*Server, error) {
 	if demo != nil {
 		mux.HandleFunc("POST /demo/store",
 			s.RecoveryMiddleware(
-				s.LoggerMiddleware(s.handleStoreCredential)))
+				s.BodyLimitMiddleware(1<<20)(s.LoggerMiddleware(s.handleStoreCredential)),
+			),
+		)
 
 		mux.HandleFunc("GET /demo/retrieve",
 			s.RecoveryMiddleware(
-				s.LoggerMiddleware(s.handleRetrieveCredential)))
+				s.BodyLimitMiddleware(1<<20)(s.LoggerMiddleware(s.handleRetrieveCredential)),
+			),
+		)
 	}
 	s.httpServer = &http.Server{
 		Addr:         cfg.ListenAddr,
