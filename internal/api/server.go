@@ -54,7 +54,9 @@ func NewServer(cfg *service.Config) (*Server, error) {
 	}
 	credService := service.NewCredentialService(cfg, nullifierStore, revocationStore, metricsReporter)
 	jwtconfig := auth.ValidatorConfig{
-		Secret: cfg.AuthSecret,
+		Secret:   cfg.AuthSecret,
+		Issuer:   cfg.JWTIssuer,
+		Audience: cfg.JWTAudience,
 	}
 	jwtValidator := auth.NewJWTValidator(jwtconfig)
 	rateLimiter := NewRateLimiter(cfg.RateLimit, cfg.RateLimitBurst, cfg.MaxClients)

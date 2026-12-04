@@ -91,3 +91,18 @@ func TestWithClaims(t *testing.T) {
 	Subject := SubjectFromContext(WithClaims(context.Background(), c))
 	require.Equal(t, "user-1", Subject)
 }
+
+func TestRejectIssuerAudiance(t *testing.T) {
+	v := NewJWTValidator(ValidatorConfig{
+		Secret:   "test-secret",
+		Issuer:   "blindvault-test",
+		Audience: "blindvault-api",
+	})
+	tok := makeToken(t, "test-secret", "user-1", "blindvault-dummy", "blindvault-api", []string{"issuer"}, false)
+
+	_, err := v.Validate(tok)
+	require.Error(t, err)
+	tok = makeToken(t, "test-secret", "user-1", "blindvault-test", "blindvault-dummy", []string{"issuer"}, false)
+	_, err = v.Validate(tok)
+	require.Error(t, err)
+}
