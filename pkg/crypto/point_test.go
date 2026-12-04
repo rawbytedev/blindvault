@@ -2,8 +2,12 @@ package crypto
 
 import (
 	"crypto/rand"
+	"encoding/hex"
+	"fmt"
+	"strings"
 	"testing"
 
+	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	blst "github.com/supranational/blst/bindings/go"
 )
@@ -96,4 +100,16 @@ func TestVerifyPoint(t *testing.T) {
 	wrongPoint, _ := engine.HashToCurve([]byte("wrong"), dst)
 	valid = engine.VerifyPoint(sig, wrongPoint, pk)
 	require.False(t, valid)
+}
+
+func TestInfinity(t *testing.T) {
+	inf_val := fmt.Sprintf("c0%s", strings.Repeat("00", 95))
+	val, err := hex.DecodeString(inf_val)
+	require.NoError(t, err, "failed to decode hex string")
+	// infinity == 0x0c+ 00*47 G1 (48bytes)
+	_, err = DeserializeG1(val[:48])
+	assert.ErrorContains(t, err, "infinity")
+	// infinity == 0x0c + 00*95 (96bytes)
+	_, err = DeserializeG2(val)
+	assert.ErrorContains(t, err, "infinity")
 }
