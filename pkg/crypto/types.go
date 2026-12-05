@@ -25,7 +25,7 @@ type Point interface {
 	Compress() []byte
 	// IsValid returns true if point is on curve and in correct subgroup.
 	IsValid() bool
-	// Serialize returns the uncompressed representation of the point.
+	// Serialize returns the uncompressed 96/192 representation of the point.
 	Serialize() []byte
 }
 

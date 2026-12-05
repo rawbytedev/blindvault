@@ -12,7 +12,7 @@ func (p *G1Point) Compress() []byte {
 	return p.inner.ToAffine().Compress()
 }
 
-// Serialize returns the 48-byte uncompressed representation of the G1 point.
+// Serialize returns the 96-byte uncompressed representation of the G1 point.
 func (p *G1Point) Serialize() []byte {
 	return p.inner.Serialize()
 }
@@ -32,7 +32,7 @@ func (p *G2Point) Compress() []byte {
 	return p.inner.ToAffine().Compress()
 }
 
-// Serialize returns the 96-byte uncompressed representation of the G2 point.
+// Serialize returns the 192-byte uncompressed representation of the G2 point.
 func (p *G2Point) Serialize() []byte {
 	return p.inner.Serialize()
 }
