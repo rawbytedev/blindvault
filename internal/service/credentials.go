@@ -33,7 +33,9 @@ func (s *CredentialService) Close() error {
 			Err = err
 		}
 	}
-	if s.revocationStore != nil {
+	// additionally close revocation store if it's a separate Redis client
+	// avoid closing the same Redis client twice if revocation store is using the same client as nullifier store
+	if s.config.RevocationRedisAddr != "" && s.revocationStore != nil {
 		if err := s.revocationStore.Close(); err != nil && Err == nil {
 			Err = err
 		}
