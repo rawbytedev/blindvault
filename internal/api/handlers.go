@@ -131,7 +131,7 @@ func (s *Server) handleAdminRevoke(w http.ResponseWriter, r *http.Request) {
 	err := s.revocationStore.RevokeClass(req.CredentialClass, req.KeyEpoch, req.Reason, adminID, req.RevokedUntil)
 	if err != nil {
 		s.metrics.RecordRevocation("failure", req.CredentialClass)
-		s.respondErr(ctx, w, apperr.Wrap(apperr.CodeInvalidArgument, err, "revocation failed"), "Revoke")
+		s.respondErr(ctx, w, apperr.Wrap(apperr.CodeInternal, err, "revocation failed"), "Revoke")
 		return
 	}
 	s.metrics.RecordRevocation("success", req.CredentialClass)
@@ -161,7 +161,7 @@ func (s *Server) handleAdminUnrevoke(w http.ResponseWriter, r *http.Request) {
 	err := s.revocationStore.UnrevokeClass(req.CredentialClass, req.KeyEpoch)
 	if err != nil {
 		s.metrics.RecordUnrevocation("failure", req.CredentialClass)
-		s.respondErr(ctx, w, apperr.Wrap(apperr.CodeInvalidArgument, err, "unrevoke failed"), "unrevoke")
+		s.respondErr(ctx, w, apperr.Wrap(apperr.CodeInternal, err, "unrevoke failed"), "unrevoke")
 		return
 	}
 	s.metrics.RecordUnrevocation("success", req.CredentialClass)
@@ -174,7 +174,7 @@ func (s *Server) handleAdminListRevocations(w http.ResponseWriter, r *http.Reque
 	entries, err := s.revocationStore.ListRevocations()
 
 	if err != nil {
-		s.respondErr(ctx, w, apperr.Wrap(apperr.CodeInvalidArgument, err, "list failed"), "listrevoke")
+		s.respondErr(ctx, w, apperr.Wrap(apperr.CodeInternal, err, "list failed"), "listrevoke")
 		return
 	}
 	s.respondJSON(ctx, w, http.StatusOK, map[string]interface{}{
