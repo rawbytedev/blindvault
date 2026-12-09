@@ -16,6 +16,7 @@ import (
 
 	"github.com/rawbytedev/blindvault/v2/pkg/crypto"
 
+	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
@@ -174,7 +175,7 @@ func TestCLIIntegration(t *testing.T) {
 	}
 	outRedeem, err := runCommand(t, binary, redeemArgs...)
 	require.NoError(t, err)
-	require.Contains(t, string(outRedeem), "Credential redeemed successfully")
+	assert.Contains(t, string(outRedeem), "Credential redeemed successfully")
 }
 
 // buildCLI builds the CLI binary and returns its path.
