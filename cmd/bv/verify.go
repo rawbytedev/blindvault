@@ -80,10 +80,11 @@ func verifyCmd() {
 		S:  sScalar,
 		C:  cScalar,
 	}
-	cli, _ := client.NewClient(&client.Config{
+	cli, err := client.NewClient(&client.Config{
 		ServerURL: *url,
 		DST:       []byte(*dst),
 	})
+	must(err, "Unable to Start client")
 	valid := cli.VerifyProof(proof, blindedPoint, sigPoint, pkPoint)
 	if valid {
 		fmt.Println("DLEQ proof is valid")
