@@ -2,6 +2,7 @@ package api
 
 import (
 	"bytes"
+	"encoding/hex"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -101,7 +102,7 @@ func TestMultipleClasses(t *testing.T) {
 		// Consume with correct class
 		consumeReq := ConsumeRequest{
 			UnblindedSignature: unblindedHex,
-			Witness:            witnessHex,
+			Witness:            hex.EncodeToString(msgs[i]),
 			CredentialClass:    class,
 			KeyEpoch:           issueResp.KeyEpoch,
 		}
@@ -174,7 +175,7 @@ func TestEpochRotation(t *testing.T) {
 	// 1. Consume with same epoch (should succeed)
 	consumeReq := ConsumeRequest{
 		UnblindedSignature: unblindedHex,
-		Witness:            witnessHex,
+		Witness:            hex.EncodeToString(msg),
 		CredentialClass:    "epoch_class",
 		KeyEpoch:           cfg.ActiveEpoch,
 	}
@@ -325,11 +326,11 @@ func TestAdminRevoke(t *testing.T) {
 		require.NoError(t, err)
 
 		unblindedHex := unblindSignature(t, engine, issueData.BlindSignature, r)
-		witnessHex := createWitness(t, engine, msg, dst)
+		//witnessHex := createWitness(t, engine, msg, dst)
 
 		consumeReq := ConsumeRequest{
 			UnblindedSignature: unblindedHex,
-			Witness:            witnessHex,
+			Witness:            hex.EncodeToString(msg),
 			CredentialClass:    "test_class",
 			KeyEpoch:           issueData.KeyEpoch,
 		}
@@ -402,11 +403,10 @@ func TestAdminRevoke(t *testing.T) {
 		require.NoError(t, err)
 
 		unblindedHex := unblindSignature(t, engine, issueData.BlindSignature, r)
-		witnessHex := createWitness(t, engine, msg, dst)
 
 		consumeReq := ConsumeRequest{
 			UnblindedSignature: unblindedHex,
-			Witness:            witnessHex,
+			Witness:           hex.EncodeToString(msg),
 			CredentialClass:    "unrevoke_test",
 			KeyEpoch:           issueData.KeyEpoch,
 		}

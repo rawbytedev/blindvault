@@ -43,14 +43,13 @@ func TestConsumeValid(t *testing.T) {
 	unblindedHex := unblindSignature(t, engine, issueBody.BlindSignature, r)
 
 	// 3. Compute the witness (Y = H(msg)).
-	point, err := engine.HashToCurve(msg, dst)
+	_, err = engine.HashToCurve(msg, dst)
 	require.NoError(t, err)
-	witnessHex := hex.EncodeToString(point.Compress())
 
 	// 4. Consume the credential.
 	consumeReq := ConsumeRequest{
 		UnblindedSignature: unblindedHex,
-		Witness:            witnessHex,
+		Witness:            hex.EncodeToString(msg),
 		CredentialClass:    "consume_class",
 		KeyEpoch:           issueBody.KeyEpoch,
 	}
@@ -99,13 +98,10 @@ func TestConsumeReplay(t *testing.T) {
 	// 2. Unblind
 	unblindedHex := unblindSignature(t, engine, issueResp.BlindSignature, blindFactor)
 
-	// 3. Witness
-	witnessHex := createWitness(t, engine, msg, dst)
-
 	// 4. First consume (should succeed)
 	consumeReq := ConsumeRequest{
 		UnblindedSignature: unblindedHex,
-		Witness:            witnessHex,
+		Witness:            hex.EncodeToString(msg),
 		CredentialClass:    "replay_class",
 		KeyEpoch:           issueResp.KeyEpoch,
 	}

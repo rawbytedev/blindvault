@@ -136,7 +136,7 @@ func (s *CredentialService) Issue(ctx context.Context, blindedHex, class string)
 }
 
 // Consume verifies and consumes an unblinded credential.
-func (s *CredentialService) Consume(ctx context.Context, sigHex, witnessHex, class, epoch string) (*ConsumeResult, error) {
+func (s *CredentialService) Consume(ctx context.Context, sigHex, preimageHex, class, epoch string) (*ConsumeResult, error) {
 	// 1. Validate inputs
 	// Note: input passed are already validated those additional checks
 	// are for unexpected events
@@ -165,23 +165,25 @@ func (s *CredentialService) Consume(ctx context.Context, sigHex, witnessHex, cla
 		}
 	}
 
-	// 3. Decode signature and witness
+	// 3. Decode signature and preimageHex
 	sigBytes, err := hex.DecodeString(sigHex)
 	if err != nil {
 		return nil, apperr.Wrap(apperr.CodeInvalidArgument, err, "invalid signature hex")
 	}
-	witnessBytes, err := hex.DecodeString(witnessHex)
+	preimageBytes, err := hex.DecodeString(preimageHex)
 	if err != nil {
-		return nil, apperr.Wrap(apperr.CodeInvalidArgument, err, "invalid witness hex")
+		return nil, apperr.Wrap(apperr.CodeInvalidArgument, err, "invalid preimage hex")
 	}
 
 	sig, err := crypto.DeserializeG1(sigBytes)
 	if err != nil {
 		return nil, apperr.Wrap(apperr.CodeInvalidArgument, err, "invalid signature point")
 	}
-	witness, err := crypto.DeserializeG1(witnessBytes)
+	// witness is computed by the server using the preimageHex from client
+	// avoids crafted credentials
+	witness, err := s.engine.HashToCurve(preimageBytes, s.config.DSTBytes())
 	if err != nil {
-		return nil, apperr.Wrap(apperr.CodeInvalidArgument, err, "invalid witness point")
+		return nil, apperr.Wrap(apperr.CodeInternal, err, "witness: hashToCurve error")
 	}
 
 	// 4. Derive signing key for the presented epoch and class

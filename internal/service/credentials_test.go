@@ -38,10 +38,10 @@ func TestCredentialService_Consume_Revoked(t *testing.T) {
 	unblinded, _ := engine.UnblindSignature(blindSid, r)
 
 	sigHex := hex.EncodeToString(unblinded.Compress())
-	witnessHex := hex.EncodeToString(point.Compress())
+	preimageHex := hex.EncodeToString(msg)
 
 	// First consume should succeed
-	result, err := svc.Consume(context.Background(), sigHex, witnessHex, "test", "2026-01")
+	result, err := svc.Consume(context.Background(), sigHex, preimageHex, "test", "2026-01")
 	require.NoError(t, err)
 	require.True(t, result.Status == ConsumeAccepted, "First consume should be accepted")
 
@@ -50,7 +50,7 @@ func TestCredentialService_Consume_Revoked(t *testing.T) {
 	require.NoError(t, err)
 
 	// Second consume should fail due to revocation
-	result, err = svc.Consume(context.Background(), sigHex, witnessHex, "test", "2026-01")
+	result, err = svc.Consume(context.Background(), sigHex, preimageHex, "test", "2026-01")
 	require.NoError(t, err)
 	require.True(t, result.Status == ConsumeRevoked, "Second consume should be rejected due to revocation")
 	require.Contains(t, result.Error, "revoked")

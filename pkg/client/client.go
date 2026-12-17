@@ -49,6 +49,8 @@ func NewClient(cfg *Config) (*Client, error) {
 type BlindResult struct {
 	Blinded   crypto.PointG1
 	Witness   crypto.PointG1
+	Msg       string
+	DST       string
 	RequestID string // internal handle for the stored blinding factor
 }
 
@@ -77,6 +79,8 @@ func (c *Client) Blind(msg []byte) (*BlindResult, error) { // coverage-ignore
 	return &BlindResult{
 		Blinded:   blinded,
 		Witness:   point,
+		Msg:       hex.EncodeToString(msg),
+		DST:       hex.EncodeToString(c.dst),
 		RequestID: id,
 	}, nil
 }

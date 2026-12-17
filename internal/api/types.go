@@ -19,7 +19,7 @@ type IssueResponse struct {
 // ----- Consume Request -----
 type ConsumeRequest struct {
 	UnblindedSignature string `json:"unblinded_signature" validate:"required,hex_len=48"` // hex-encoded compressed G1 point (σ)
-	Witness            string `json:"witness" validate:"required,hex_len=48"`             // hex-encoded compressed G1 point (Y = H(msg))
+	Witness            string `json:"witness" validate:"required"`                        // hex-encoded compressed G1 point (Y = H(msg))
 	CredentialClass    string `json:"credential_class" validate:"required,class"`         // must match issuance
 	KeyEpoch           string `json:"key_epoch" validate:"required,epoch"`                // must match issuance
 }

@@ -78,8 +78,8 @@ func TestValidateConsumeRequest(t *testing.T) {
 			CredentialClass:    "tier_gold",
 			KeyEpoch:           "2026-01",
 		}
-		if err := validation.ValidateConsumeRequest(req); err == nil {
-			t.Fatal("ValidateConsumeRequest() expected error for oversized witness")
+		if err := validation.ValidateConsumeRequest(req); err != nil {
+			t.Fatal("ValidateConsumeRequest() unexpected error")
 		}
 	})
 

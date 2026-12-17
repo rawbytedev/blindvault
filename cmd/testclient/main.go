@@ -83,13 +83,10 @@ func main() {
 	unblinded, _ := engine.UnblindSignature(sig, r)
 	unblindedHex := hex.EncodeToString(unblinded.Compress())
 
-	// 5. Witness (from user)
-	witness := hex.EncodeToString(point.Compress())
-
 	// 6. Consume
 	consumeReq := map[string]string{
 		"unblinded_signature": unblindedHex,
-		"witness":             witness,
+		"witness":             hex.EncodeToString(msg),
 		"credential_class":    "e2e_test",
 		"key_epoch":           issueResp.KeyEpoch,
 	}
