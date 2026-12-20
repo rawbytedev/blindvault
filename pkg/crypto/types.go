@@ -16,7 +16,7 @@ type Engine interface {
 	// DLEQVerify verifies a non-interactive proof of knowledge of the discrete logarithm equality.
 	DLEQVerify(proof *DLEQProof, blinded PointG1, sig PointG1, pk PointG2) bool
 	// DLEQProve generates a non-interactive proof of knowledge of the discrete logarithm equality.
-	DLEQProve(sk Scalar, blinded PointG1, sig PointG2) (*DLEQProof, error)
+	DLEQProve(sk Scalar, blinded PointG1, pk PointG2) (*DLEQProof, error)
 }
 
 // Point represents a point on the elliptic curve.
