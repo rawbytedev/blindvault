@@ -59,6 +59,9 @@ func NewBlstScalarFromBytes(b []byte) (Scalar, error) {
 	if v.Cmp(r) >= 0 {
 		return nil, errors.New("scalar is out of range")
 	}
+	if v.Sign() == 0 {
+		return nil, errors.New("zero blinding factor not allowed")
+	}
 	var s blst.Scalar
 	s.FromBEndian(b)
 	return &BlstScalar{inner: &s}, nil
