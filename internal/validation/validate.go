@@ -5,7 +5,7 @@ import (
 )
 
 var (
-	ReEpoch = regexp.MustCompile(`^\d{4}-\d{2}$`)
+	ReEpoch = regexp.MustCompile(`^(19|20)\d{2}-(0[1-9]|1[0-2])$`)
 	ReClass = regexp.MustCompile(`^[A-Za-z0-9_\-]{1,64}$`)
 )
 
