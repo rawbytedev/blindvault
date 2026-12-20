@@ -233,6 +233,14 @@ func (c *Config) Validate() error {
 			errs.Add(fmt.Errorf("active_epoch %q is not present in supported_epochs", c.ActiveEpoch))
 		}
 	}
+	if c.RateLimit == 0 {
+		if c.RateLimitBurst < 0 {
+			errs.Add(fmt.Errorf("rateLimitburst cannot be < 0 with rateLimit = 0"))
+		}
+		if c.RateLimitBurst > 0 {
+			errs.Add(fmt.Errorf("rateLimitburst cannot be > 0 with rateLimit = 0"))
+		}
+	}
 
 	return errs.Err()
 }
@@ -298,6 +306,9 @@ func validateProduction(c *Config, errs *ValidationErrors) {
 	}
 	if c.DST == "BCIS-V1-MESSAGE" && os.Getenv("BLINDVAULT_ALLOW_DEFAULT_DST") == "" {
 		logger.Warn(context.Background()).Msg("default DST is being used; it is not recommend to use the default")
+	}
+	if c.RateLimit < 0 || c.RateLimitBurst < 0 {
+		errs.Add(errors.New("RateLimit/RateLimitBurst must be > 0"))
 	}
 
 }
