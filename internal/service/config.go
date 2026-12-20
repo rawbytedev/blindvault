@@ -45,7 +45,7 @@ type Config struct {
 	RedisAddr       string `yaml:"redis_addr" env:"REDIS_ADDR"`
 	RedisPassword   string `yaml:"redis_password" env:"REDIS_PASSWORD"`
 	RedisDB         int    `yaml:"redis_db" env:"REDIS_DB" default:"0"`
-	RedisExpiration int    `yaml:"redis_expiration" env:"REDIS_EXPIRATION" default:"2592000"` // 30 days in seconds
+	RedisExpiration int    `yaml:"redis_expiration" env:"REDIS_EXPIRATION" default:"0"` // doesn't expire
 	// revocation storage
 	RevocationRedisAddr     string `yaml:"revocation_redis_addr" env:"REVOCATION_REDIS_ADDR"`
 	RevocationRedisPassword string `yaml:"revocation_redis_password" env:"REVOCATION_REDIS_PASSWORD"`
